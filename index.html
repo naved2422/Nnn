@@ -1,0 +1,2728 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Naved &amp; Fiza — Royal Wedding Passport</title>
+
+  <!-- Google Fonts: Playfair Display, Great Vibes, Montserrat, JetBrains Mono & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & BASE RESET (ROYAL NAVY & SAPPHIRE BLUE PALETTE)
+       ========================================================================== */
+    :root {
+      --emerald-deep: #132d52;
+      --emerald-rich: #1a3a66;
+      --emerald-dark: #0b1b33;
+      --gold-champagne: #d4af6a;
+      --gold-light: #f0dba8;
+      --gold-dark: #9c7834;
+      --ivory: #fdfaf5;
+      --blush: #f4f7fc;
+      --stamp-burgundy: #7a2335;
+      --stamp-emerald: #1a3a66;
+      --text-dark: #132238;
+      --text-muted: #4c5e78;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-arabic: 'Amiri', serif;
+      --shadow-card: 0 16px 38px rgba(11, 27, 51, 0.12);
+      --shadow-gold: 0 8px 24px rgba(212, 175, 106, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--ivory);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-dark);
+      background: linear-gradient(180deg, var(--ivory) 0%, #eef3fa 32%, var(--ivory) 68%, #f8ecee 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    body.passport-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Guilloche / Islamic Geometric Security Watermark */
+    .security-pattern-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231a3a66' stroke-width='0.9'%3E%3Cpath d='M48 0L59 37L96 48L59 59L48 96L37 59L0 48L37 37Z'/%3E%3Ccircle cx='48' cy='48' r='22'/%3E%3Ccircle cx='48' cy='48' r='36' stroke-dasharray='3 3'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* GPU-Light Rose Petals & Gold Sparkles Canvas */
+    #effects-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* ==========================================================================
+       FLOATING ROYAL SAPPHIRE & GOLD AUDIO BAR ("Jashn-e-Bahara ♪" + YouTube)
+       ========================================================================== */
+    .floating-audio-dock {
+      position: fixed;
+      bottom: 16px;
+      right: 14px;
+      z-index: 65;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--emerald-rich), var(--emerald-dark));
+      border: 1.5px solid var(--gold-champagne);
+      border-radius: 999px;
+      padding: 6px 8px 6px 12px;
+      box-shadow: 0 12px 28px rgba(11, 27, 51, 0.44);
+      transition: transform 0.25s ease;
+    }
+
+    .audio-toggle-btn {
+      background: none;
+      border: none;
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      padding: 4px 4px;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      background: var(--gold-champagne);
+      border-radius: 2px;
+      height: 5px;
+      transition: height 0.2s ease;
+    }
+
+    .floating-audio-dock.playing .eq-bars span {
+      animation: eqDance 1s ease-in-out infinite;
+    }
+
+    .floating-audio-dock.playing .eq-bars span:nth-child(1) { height: 7px; animation-delay: 0s; }
+    .floating-audio-dock.playing .eq-bars span:nth-child(2) { height: 12px; animation-delay: 0.22s; }
+    .floating-audio-dock.playing .eq-bars span:nth-child(3) { height: 8px; animation-delay: 0.44s; }
+
+    @keyframes eqDance {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
+    }
+
+    .yt-fallback-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(212, 175, 106, 0.18);
+      border: 1px solid rgba(212, 175, 106, 0.55);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.72rem;
+      transition: background 0.2s ease;
+    }
+
+    .yt-fallback-pill:hover,
+    .yt-fallback-pill:active {
+      background: var(--gold-champagne);
+      color: var(--emerald-dark);
+    }
+
+    /* ==========================================================================
+       1. 3D ROYAL WEDDING PASSPORT COVER SCREEN
+       ========================================================================== */
+    #passport-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at center, #fdfaf5 0%, #ebf1fa 68%, #dbe6f5 100%);
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+      perspective: 1700px;
+    }
+
+    #passport-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .corner-floral {
+      position: absolute;
+      width: 122px;
+      height: 122px;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .corner-floral.tl { top: -8px; left: -8px; }
+    .corner-floral.tr { top: -8px; right: -8px; transform: scaleX(-1); }
+    .corner-floral.bl { bottom: -8px; left: -8px; transform: scaleY(-1); }
+    .corner-floral.br { bottom: -8px; right: -8px; transform: scale(-1, -1); }
+
+    .passport-3d-stage {
+      position: relative;
+      width: min(86vw, 340px);
+      height: min(69vh, 505px);
+      transform-style: preserve-3d;
+      cursor: pointer;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .passport-3d-stage.zooming {
+      transform: scale(1.16);
+    }
+
+    /* Inside Sheet Visible as Cover Opens */
+    .passport-inside-sheet {
+      position: absolute;
+      inset: 4px;
+      background: linear-gradient(155deg, #fffdf9 0%, #eef3fa 100%);
+      border-radius: 6px 18px 18px 6px;
+      border: 1.5px solid var(--gold-champagne);
+      box-shadow: inset 14px 0 26px rgba(26, 58, 102, 0.14), 0 22px 48px rgba(11, 27, 51, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    /* Front Royal Sapphire & Navy Leather/Velvet Passport Cover */
+    .passport-cover-front {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 1.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 6px 20px 20px 6px;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(44, 92, 158, 0.56) 0%, transparent 62%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 5px),
+        linear-gradient(145deg, #1e457a 0%, #132d52 58%, #09172b 100%);
+      box-shadow:
+        -6px 0 12px rgba(9, 23, 43, 0.65),
+        0 24px 52px rgba(11, 27, 51, 0.45),
+        inset 0 0 36px rgba(0, 0, 0, 0.35);
+      padding: 16px 14px;
+      backface-visibility: hidden;
+    }
+
+    /* Spine Foil Line */
+    .passport-cover-front::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 13px;
+      width: 2.5px;
+      background: linear-gradient(180deg, rgba(212,175,106,0.2), rgba(212,175,106,0.75), rgba(212,175,106,0.2));
+    }
+
+    .passport-3d-stage.open .passport-cover-front {
+      transform: rotateY(-164deg);
+    }
+
+    /* Ornate Double Champagne-Gold Border */
+    .passport-foil-border {
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid var(--gold-champagne);
+      border-radius: 4px 14px 14px 4px;
+      padding: 16px 12px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: inset 0 0 0 4px rgba(212, 175, 106, 0.18);
+    }
+
+    .passport-top-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      line-height: 1.45;
+    }
+
+    .passport-crest-svg {
+      width: 112px;
+      height: 112px;
+      filter: drop-shadow(0 4px 12px rgba(212, 175, 106, 0.35));
+    }
+
+    .passport-couple-foil {
+      font-family: var(--font-serif);
+      font-size: 1.66rem;
+      font-weight: 700;
+      color: #fff9ec;
+      letter-spacing: 0.1em;
+      text-shadow: 0 2px 10px rgba(212, 175, 106, 0.45);
+    }
+
+    .passport-sub-foil {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--gold-champagne);
+      margin-top: 4px;
+    }
+
+    .passport-chip {
+      width: 34px;
+      height: 22px;
+      border: 1.5px solid var(--gold-champagne);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 7px auto 0;
+    }
+
+    .passport-chip-inner {
+      width: 11px;
+      height: 11px;
+      border: 1.2px solid var(--gold-champagne);
+      border-radius: 50%;
+    }
+
+    .passport-loader-box {
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gold-spinner {
+      width: 24px;
+      height: 24px;
+      border: 2px solid rgba(212, 175, 106, 0.25);
+      border-top-color: var(--gold-champagne);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .tap-passport-prompt {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tap-passport-prompt.ready {
+      display: flex;
+    }
+
+    .invite-blessings-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      opacity: 0.92;
+    }
+
+    .tap-passport-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(212, 175, 106, 0.26), rgba(212, 175, 106, 0.08));
+      border: 1px solid var(--gold-champagne);
+      color: #fff9ec;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      animation: badgePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 106, 0.35); }
+      50% { transform: scale(1.04); box-shadow: 0 0 16px 2px rgba(212, 175, 106, 0.35); }
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & SHARED HEADERS
+       ========================================================================== */
+    .passport-pages-wrap {
+      position: relative;
+      z-index: 10;
+      max-width: 480px;
+      margin: 0 auto;
+      padding-bottom: 92px;
+    }
+
+    section {
+      padding: 24px 16px;
+      position: relative;
+    }
+
+    .page-header-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      border-bottom: 1px dashed rgba(212, 175, 106, 0.6);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 1.68rem;
+      font-weight: 700;
+      color: var(--emerald-rich);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       PAGE 1: OFFICIAL NIKAH VISA & BISMILLAH PAGE
+       ========================================================================== */
+    .visa-page-card {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(212, 175, 106, 0.08) 0%, transparent 65%),
+        linear-gradient(180deg, #fffdf9 0%, #f1f5fc 100%);
+      border-radius: 22px;
+      border: 1.5px solid var(--gold-champagne);
+      padding: 20px 16px 24px;
+      box-shadow: var(--shadow-card), inset 0 0 0 5px rgba(212, 175, 106, 0.14);
+      overflow: hidden;
+    }
+
+    .visa-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid rgba(212, 175, 106, 0.5);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .visa-code-pill {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--emerald-rich);
+      background: rgba(26, 58, 102, 0.09);
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    .visa-serial {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--stamp-burgundy);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    /* Ornate Islamic Golden Arch SVG Wrapper */
+    .islamic-visa-arch {
+      border: 1.3px solid rgba(212, 175, 106, 0.72);
+      border-radius: 175px 175px 18px 18px;
+      padding: 36px 14px 22px;
+      text-align: center;
+      position: relative;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .bismillah-ar {
+      font-family: var(--font-arabic);
+      font-size: 1.52rem;
+      color: var(--emerald-rich);
+      line-height: 1.45;
+    }
+
+    .bismillah-en {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .families-intro {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .traveller-block {
+      margin: 6px 0;
+    }
+
+    .traveller-role {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .traveller-name {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--emerald-rich);
+      letter-spacing: 0.04em;
+      line-height: 1.18;
+    }
+
+    .traveller-parents {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .traveller-parents strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .amp-flight-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0;
+      color: var(--gold-dark);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+    }
+
+    .amp-flight-line::before,
+    .amp-flight-line::after {
+      content: "";
+      height: 1px;
+      width: 44px;
+      background: linear-gradient(90deg, transparent, var(--gold-champagne), transparent);
+    }
+
+    .visa-invite-copy {
+      font-size: 0.83rem;
+      color: var(--text-dark);
+      max-width: 300px;
+      margin: 14px auto 14px;
+      line-height: 1.55;
+    }
+
+    /* Interactive Animated Nikah Visa Stamp */
+    .nikah-visa-stamp {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border: 2.5px double var(--stamp-emerald);
+      border-radius: 14px;
+      color: var(--stamp-emerald);
+      font-family: var(--font-mono);
+      transform: rotate(-5deg) scale(1.28);
+      opacity: 0;
+      cursor: pointer;
+      background: linear-gradient(135deg, rgba(26, 58, 102, 0.07), rgba(212, 175, 106, 0.14));
+      box-shadow: 0 4px 14px rgba(212, 175, 106, 0.25);
+      transition: transform 0.55s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.4s ease;
+      margin: 4px auto 10px;
+    }
+
+    .nikah-visa-stamp.stamped {
+      opacity: 0.94;
+      transform: rotate(-5deg) scale(1);
+    }
+
+    .nikah-visa-stamp:active {
+      transform: rotate(-3deg) scale(0.95);
+    }
+
+    .stamp-main-text {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .stamp-sub-text {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--gold-dark);
+      margin-top: 2px;
+    }
+
+    /* Passport Machine Readable Zone (MRZ) */
+    .passport-mrz {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(26, 58, 102, 0.28);
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.11em;
+      color: var(--text-muted);
+      line-height: 1.55;
+      word-break: break-all;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       PAGE 2: SAVE THE DATE LUGGAGE TAG & LIVE COUNTDOWN
+       ========================================================================== */
+    .luggage-tag-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .strap-loop {
+      width: 30px;
+      height: 26px;
+      border: 3px solid var(--gold-dark);
+      border-bottom: none;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .luggage-tag-card {
+      width: 100%;
+      background: linear-gradient(180deg, #fffdf9 0%, #eef3fa 100%);
+      border: 1.5px solid var(--gold-champagne);
+      border-radius: 22px;
+      padding: 18px 18px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .tag-eyelet {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold-dark);
+      background: var(--ivory);
+      margin: 0 auto 8px;
+    }
+
+    .tag-prompt {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--emerald-rich);
+      font-weight: 600;
+    }
+
+    .luggage-reveal-body {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, margin-top 0.5s ease;
+    }
+
+    .luggage-tag-card.revealed .luggage-reveal-body {
+      max-height: 280px;
+      opacity: 1;
+      margin-top: 14px;
+    }
+
+    .luggage-tag-card.revealed .tag-prompt {
+      display: none;
+    }
+
+    .tag-date-row {
+      padding: 6px 0;
+    }
+
+    .tag-date-title {
+      font-family: var(--font-script);
+      font-size: 1.95rem;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: var(--gold-dark);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 10px rgba(212, 175, 106, 0.28);
+    }
+
+    .tag-date-big {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--emerald-rich);
+    }
+
+    .countdown-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin: 16px 0 18px;
+    }
+
+    .cd-cell {
+      background: #fffdf9;
+      border: 1.2px solid rgba(212, 175, 106, 0.6);
+      border-radius: 16px;
+      padding: 12px 4px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(19, 45, 82, 0.07);
+    }
+
+    .cd-value {
+      font-family: var(--font-mono);
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--emerald-rich);
+    }
+
+    .cd-unit {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 3px;
+    }
+
+    .btn-royal-emerald {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold-champagne);
+      background: linear-gradient(135deg, var(--emerald-rich), var(--emerald-dark));
+      color: var(--gold-light);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(19, 45, 82, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-royal-emerald:active {
+      transform: scale(0.98);
+    }
+
+    /* ==========================================================================
+       PAGE 3: SWIPEABLE BOARDING PASSES CAROUSEL
+       ========================================================================== */
+    .bp-carousel-viewport {
+      width: 100%;
+      overflow: hidden;
+      padding: 4px 0 12px;
+    }
+
+    .bp-carousel-track {
+      display: flex;
+      transition: transform 0.46s cubic-bezier(0.25, 1, 0.5, 1);
+      touch-action: pan-y;
+    }
+
+    .bp-slide {
+      flex: 0 0 100%;
+      padding: 0 5px;
+    }
+
+    .boarding-pass-ticket {
+      background: #fffdf9;
+      border-radius: 22px;
+      border: 1.5px solid var(--gold-champagne);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bp-header {
+      background: linear-gradient(135deg, var(--emerald-rich), var(--emerald-dark));
+      color: var(--gold-light);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bp-header.walima-vip-hdr {
+      background: linear-gradient(135deg, #6e1f2f, #46121d);
+    }
+
+    .bp-airline {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bp-flight-no {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: rgba(212, 175, 106, 0.18);
+      border: 1px solid rgba(212, 175, 106, 0.55);
+      padding: 3px 9px;
+      border-radius: 6px;
+      color: #fff;
+    }
+
+    .bp-art-banner {
+      height: 118px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bp-art-banner.baan-theme {
+      background: linear-gradient(180deg, #fff1dc 0%, #fde0b6 100%);
+    }
+
+    .bp-art-banner.sangeet-theme {
+      background: linear-gradient(180deg, #1b2845 0%, #2a4365 100%);
+    }
+
+    .bp-art-banner.nikah-theme {
+      background: linear-gradient(180deg, #eef3fa 0%, #dce6f5 100%);
+    }
+
+    .bp-art-banner.walima-theme {
+      background: linear-gradient(180deg, #1a3a66 0%, #0b1b33 100%);
+    }
+
+    .bp-main-body {
+      padding: 16px 18px 14px;
+    }
+
+    .bp-route-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .bp-airport-code {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--emerald-rich);
+      line-height: 1;
+    }
+
+    .bp-airport-sub {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 3px;
+    }
+
+    .bp-plane-divider {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 10px;
+      color: var(--gold-dark);
+    }
+
+    .bp-plane-divider::before,
+    .bp-plane-divider::after {
+      content: "";
+      flex: 1;
+      border-top: 1.5px dashed rgba(212, 175, 106, 0.75);
+    }
+
+    .bp-event-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--emerald-rich);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .bp-grid-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(235, 242, 252, 0.65);
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid rgba(212, 175, 106, 0.35);
+    }
+
+    .bp-field-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .bp-field-val {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .orange-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #f97316;
+      display: inline-block;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+
+    .bp-perforation {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bp-perforation::before {
+      content: "";
+      width: calc(100% - 32px);
+      border-top: 2px dashed rgba(26, 58, 102, 0.25);
+    }
+
+    .bp-notch-left,
+    .bp-notch-right {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #eef3fa;
+      border: 1.5px solid var(--gold-champagne);
+    }
+
+    .bp-notch-left { left: -12px; }
+    .bp-notch-right { right: -12px; }
+
+    .bp-stub-footer {
+      padding: 8px 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bp-barcode-svg {
+      height: 34px;
+      width: 145px;
+    }
+
+    .bp-gate-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--emerald-rich);
+      text-align: right;
+      line-height: 1.35;
+    }
+
+    .bp-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .bp-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-champagne);
+      background: #fffdf9;
+      color: var(--emerald-rich);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(19, 45, 82, 0.12);
+    }
+
+    .bp-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .bp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(26, 58, 102, 0.22);
+      cursor: pointer;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .bp-dot.active {
+      width: 22px;
+      background: var(--emerald-rich);
+    }
+
+    /* ==========================================================================
+       PAGE 4: GRAND WALIMA VIP LOUNGE CARD
+       ========================================================================== */
+    .walima-vip-card {
+      position: relative;
+      background: radial-gradient(circle at top right, #26518a 0%, #16335c 58%, #0b1b33 100%);
+      border-radius: 26px;
+      border: 2px solid var(--gold-champagne);
+      padding: 36px 20px;
+      text-align: center;
+      color: #fffdf9;
+      box-shadow: 0 20px 42px rgba(11, 27, 51, 0.3), inset 0 0 0 5px rgba(212, 175, 106, 0.18);
+      overflow: hidden;
+    }
+
+    .vip-corner-ornament {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      pointer-events: none;
+    }
+
+    .vip-corner-ornament.tl { top: 8px; left: 8px; }
+    .vip-corner-ornament.br { bottom: 8px; right: 8px; transform: rotate(180deg); }
+
+    .vip-badge-label {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      margin-bottom: 6px;
+    }
+
+    .vip-title {
+      font-family: var(--font-serif);
+      font-size: 1.72rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .vip-names {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .vip-time-pill {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 106, 0.65);
+      background: rgba(255, 255, 255, 0.07);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    .vip-subnote {
+      font-size: 0.84rem;
+      color: rgba(255, 253, 249, 0.88);
+      max-width: 290px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       PAGE 5: FLIGHT ROUTE & LOCATION CARD
+       ========================================================================== */
+    .flight-map-card {
+      background: #fffdf9;
+      border-radius: 24px;
+      border: 1.5px solid var(--gold-champagne);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .flight-map-visual {
+      display: block;
+      height: 180px;
+      width: 100%;
+      background: linear-gradient(135deg, #f6f0e4 0%, #e7eef9 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flight-arc-dash {
+      stroke-dasharray: 7 6;
+      animation: flightDash 16s linear infinite;
+    }
+
+    @keyframes flightDash {
+      to { stroke-dashoffset: -260; }
+    }
+
+    .pin-hover-anim {
+      transform-origin: 278px 72px;
+      animation: pinBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pinBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .map-card-footer {
+      padding: 18px 16px 20px;
+      text-align: center;
+    }
+
+    .map-helper-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .dual-action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-outline-emerald {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--emerald-rich);
+      background: transparent;
+      color: var(--emerald-rich);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-outline-emerald:active {
+      background: var(--emerald-rich);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       PAGE 6: HOST DIRECTORY, SPECIAL REQUEST & R.S.V.P.
+       ========================================================================== */
+    .host-directory-card {
+      position: relative;
+      background:
+        radial-gradient(circle at top left, rgba(212, 175, 106, 0.1) 0%, transparent 60%),
+        linear-gradient(180deg, #fffdf9 0%, #eef3fa 100%);
+      border-radius: 24px;
+      border: 1.5px solid var(--gold-champagne);
+      padding: 24px 18px 26px;
+      box-shadow: var(--shadow-card), inset 0 0 0 5px rgba(212, 175, 106, 0.13);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .directory-seal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 106, 0.7);
+      background: rgba(26, 58, 102, 0.06);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--emerald-rich);
+      margin-bottom: 16px;
+    }
+
+    .host-group-block {
+      padding: 12px 6px;
+    }
+
+    .host-group-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+
+    .host-names-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 10px;
+    }
+
+    .host-name-pill {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--emerald-rich);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(212, 175, 106, 0.45);
+      border-radius: 10px;
+      padding: 5px 11px;
+    }
+
+    .host-single-line {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--emerald-rich);
+      line-height: 1.5;
+    }
+
+    .gold-ornate-divider {
+      height: 1px;
+      width: 78%;
+      margin: 6px auto;
+      background: linear-gradient(90deg, transparent, var(--gold-champagne), transparent);
+    }
+
+    .cordial-invite-box {
+      margin-top: 10px;
+      background: linear-gradient(135deg, var(--emerald-rich), var(--emerald-dark));
+      border: 1.5px solid var(--gold-champagne);
+      border-radius: 18px;
+      padding: 18px 14px;
+      color: #fffdf9;
+      box-shadow: 0 12px 26px rgba(11, 27, 51, 0.22);
+    }
+
+    .cordial-label {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      margin-bottom: 6px;
+    }
+
+    .cordial-host-name {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+
+    .cordial-address {
+      font-size: 0.82rem;
+      color: rgba(255, 253, 249, 0.9);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .call-host-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 106, 0.18);
+      border: 1px solid var(--gold-champagne);
+      color: var(--gold-light);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .call-host-btn:active {
+      background: var(--gold-champagne);
+      color: var(--emerald-dark);
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       PAGE 7: CLOSING DUA & STAMP
+       ========================================================================== */
+    .closing-endorsement-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #eef3fa 100%);
+      border-radius: 26px;
+      border: 1.5px solid var(--gold-champagne);
+      padding: 34px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-card), inset 0 0 0 5px rgba(212, 175, 106, 0.14);
+    }
+
+    .bon-voyage-stamp {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 2px solid var(--stamp-emerald);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--stamp-emerald);
+      transform: rotate(3deg);
+      margin-bottom: 14px;
+    }
+
+    .closing-blessing-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--emerald-rich);
+      max-width: 310px;
+      margin: 0 auto 16px;
+      line-height: 1.65;
+    }
+
+    .closing-signoff {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .closing-couple-names {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--emerald-rich);
+      letter-spacing: 0.08em;
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-85px);
+      background: var(--emerald-dark);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-champagne);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      z-index: 120;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.2s !important;
+      }
+    }
+  </style>
+</head>
+<body class="passport-locked">
+
+  <div class="security-pattern-bg" aria-hidden="true"></div>
+  <canvas id="effects-canvas" aria-hidden="true"></canvas>
+  <div id="toast" class="toast-msg" role="status" aria-live="polite">Copied!</div>
+
+  <!-- Embedded HTML5 Audio Element for Jashan e bahara .m4a -->
+  <audio id="wedding-audio" preload="auto" loop playsinline>
+    <source src="Jashan e bahara .m4a" type="audio/mp4" />
+    <source src="Jashan%20e%20bahara%20.m4a" type="audio/x-m4a" />
+  </audio>
+
+  <!-- ========================================================================
+       1. 3D ROYAL WEDDING PASSPORT COVER SCREEN
+       ======================================================================== -->
+  <div id="passport-overlay" role="dialog" aria-label="Royal Wedding Passport Cover">
+    <!-- Decorative Blush & Sapphire Floral Corner Ornaments -->
+    <svg class="corner-floral tl" viewBox="0 0 120 120" fill="none">
+      <circle cx="36" cy="36" r="28" fill="#d9e4f5" opacity="0.7"/>
+      <circle cx="36" cy="32" r="18" fill="#e5b3bd"/>
+      <circle cx="36" cy="32" r="11" fill="#d794a2"/>
+      <path d="M56 26C72 20 86 28 92 40C78 44 64 38 56 26Z" fill="#5e81b5" opacity="0.75"/>
+      <path d="M26 54C20 70 28 84 40 90C44 76 38 62 26 54Z" fill="#44679c" opacity="0.75"/>
+    </svg>
+    <svg class="corner-floral tr" viewBox="0 0 120 120" fill="none">
+      <circle cx="36" cy="36" r="28" fill="#d9e4f5" opacity="0.7"/>
+      <circle cx="36" cy="32" r="18" fill="#e5b3bd"/>
+      <path d="M56 26C72 20 86 28 92 40C78 44 64 38 56 26Z" fill="#5e81b5" opacity="0.75"/>
+    </svg>
+    <svg class="corner-floral bl" viewBox="0 0 120 120" fill="none">
+      <circle cx="36" cy="36" r="28" fill="#d9e4f5" opacity="0.7"/>
+      <path d="M56 26C72 20 86 28 92 40C78 44 64 38 56 26Z" fill="#5e81b5" opacity="0.75"/>
+    </svg>
+    <svg class="corner-floral br" viewBox="0 0 120 120" fill="none">
+      <circle cx="36" cy="36" r="28" fill="#d9e4f5" opacity="0.7"/>
+      <path d="M56 26C72 20 86 28 92 40C78 44 64 38 56 26Z" fill="#5e81b5" opacity="0.75"/>
+    </svg>
+
+    <div id="passport-stage" class="passport-3d-stage" tabindex="0" role="button" aria-label="Tap to Open Passport">
+      <!-- Inside First Page Preview -->
+      <div class="passport-inside-sheet">
+        <p style="font-family: var(--font-arabic); font-size: 1.4rem; color: var(--emerald-rich);">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p style="font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.16em; color: var(--gold-dark); margin-top: 8px;">OFFICIAL NIKAH VISA • 2027</p>
+        <p style="font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; color: var(--emerald-rich); margin-top: 6px;">Naved &amp; Fiza</p>
+      </div>
+
+      <!-- Front Gold-Embossed Emerald Passport Cover -->
+      <div class="passport-cover-front">
+        <div class="passport-foil-border">
+          <div class="passport-top-tag">
+            ROYAL WEDDING<br />
+            <span style="color: var(--gold-champagne); font-size: 0.85rem;">PASSPORT</span>
+          </div>
+
+          <!-- Royal Islamic Crescent, Star & Winged Airplane Emblem SVG -->
+          <svg class="passport-crest-svg" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="52" stroke="#d4af6a" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="60" cy="60" r="44" stroke="#d4af6a" stroke-width="0.8" opacity="0.5"/>
+            <!-- Crescent Moon -->
+            <path d="M65 24C48 26 36 41 38 59C40 76 55 88 72 86C60 83 51 73 50 58C49 43 56 30 65 24Z" fill="#f0dba8"/>
+            <!-- Star -->
+            <polygon points="75,38 77.5,43.5 83.5,44 79,48 80.2,54 75,50.8 69.8,54 71,48 66.5,44 72.5,43.5" fill="#f0dba8"/>
+            <!-- Winged Airplane Motif -->
+            <path d="M32 76L60 66L88 76L60 72Z" fill="#d4af6a"/>
+            <path d="M60 54L63 72L60 78L57 72Z" fill="#fff9ec"/>
+          </svg>
+
+          <div>
+            <h1 class="passport-couple-foil">NAVED &amp; FIZA</h1>
+            <p class="passport-sub-foil">2026 – 2027</p>
+            <div class="passport-chip" aria-hidden="true">
+              <div class="passport-chip-inner"></div>
+            </div>
+          </div>
+
+          <div class="passport-loader-box">
+            <div id="passport-loader" class="gold-spinner" aria-label="Loading passport"></div>
+            <div id="tap-passport-prompt" class="tap-passport-prompt">
+              <span class="invite-blessings-sub">An Invitation of Love &amp; Blessings</span>
+              <span class="tap-passport-pill">Tap to Open Passport</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sleek Floating Emerald & Gold Audio Control Pill + YouTube Fallback -->
+  <div id="audio-dock" class="floating-audio-dock" role="region" aria-label="Wedding Song Player">
+    <button id="audio-toggle-btn" class="audio-toggle-btn" type="button" aria-label="Play or pause Jashn-e-Bahara">
+      <span class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span id="audio-label">Jashn-e-Bahara ♪</span>
+    </button>
+    <a
+      href="https://youtu.be/4h1WFyOQv0Y?si=uXL617NBRmajs3x0"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="yt-fallback-pill"
+      title="Open song on YouTube"
+      aria-label="Open Jashn-e-Bahara on YouTube"
+    >▶</a>
+  </div>
+
+  <!-- ========================================================================
+       PASSPORT PAGES CONTAINER
+       ======================================================================== -->
+  <main class="passport-pages-wrap">
+
+    <!-- PAGE 1: OFFICIAL NIKAH VISA & BISMILLAH PAGE -->
+    <section id="visa-page" class="reveal-on-scroll">
+      <div class="page-header-strip">
+        <span>PAGE 01 • ENTRY VISA</span>
+        <span>DEST: FOREVER</span>
+      </div>
+
+      <div class="visa-page-card">
+        <div class="visa-top-bar">
+          <span class="visa-code-pill">VISA TYPE: NIKAH &amp; WALIMA</span>
+          <span class="visa-serial">NO. NF-2027-01</span>
+        </div>
+
+        <div class="islamic-visa-arch">
+          <p class="bismillah-ar" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <p class="bismillah-en">Bismillah-ir-Rahman-ir-Rahim</p>
+          <p class="families-intro">Together with their families</p>
+
+          <div class="traveller-block">
+            <span class="traveller-role">Groom / Co-Pilot</span>
+            <h2 class="traveller-name">NAVED BHATI</h2>
+            <p class="traveller-parents">Son of <strong>SALIM AHMED BHATI</strong> &amp; <strong>FARZANA BANO</strong></p>
+          </div>
+
+          <div class="amp-flight-line" aria-hidden="true">&amp;</div>
+
+          <div class="traveller-block">
+            <span class="traveller-role">Bride / Co-Pilot</span>
+            <h2 class="traveller-name">FIZA MAJID</h2>
+            <p class="traveller-parents">Daughter of <strong>MAJID JHANGEER</strong> &amp; <strong>AAYASHA PARVEEN</strong></p>
+          </div>
+
+          <p class="visa-invite-copy">
+            “Request the pleasure of your company and duas at their wedding celebrations.”
+          </p>
+
+          <!-- Interactive Gold-and-Emerald Nikah Visa Stamp -->
+          <div id="nikah-visa-stamp" class="nikah-visa-stamp" role="button" tabindex="0" aria-label="Approved Nikah Visa 01 Jan 2027 Stamp">
+            <span class="stamp-main-text">APPROVED • NIKAH VISA</span>
+            <span class="stamp-sub-text">01 JAN 2027</span>
+          </div>
+        </div>
+
+        <div class="passport-mrz" aria-hidden="true">
+          P&lt;IND&lt;&lt;BHATI&lt;&lt;NAVED&lt;&lt;&lt;&lt;&lt;&lt;MAJID&lt;&lt;FIZA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br />
+          NF31122026&lt;01012027&lt;02012027&lt;WITHLOVE&amp;DUAS
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: SAVE THE DATE LUGGAGE TAG & LIVE COUNTDOWN -->
+    <section id="countdown-page" class="reveal-on-scroll">
+      <div class="page-header-strip">
+        <span>PAGE 02 • SAVE THE DATE</span>
+        <span>DEPARTURE TIMER</span>
+      </div>
+      <h2 class="section-heading">Save the Date</h2>
+
+      <div class="luggage-tag-wrap">
+        <div class="strap-loop" aria-hidden="true"></div>
+        <div id="luggage-tag-card" class="luggage-tag-card" role="button" tabindex="0" aria-label="Tap golden luggage tag to reveal Nikah date">
+          <div class="tag-eyelet"></div>
+          <p class="tag-prompt">Tap Luggage Tag to Reveal Date</p>
+
+          <div class="luggage-reveal-body">
+            <div class="tag-date-row">
+              <div class="tag-date-title">Nikah ( Inshallah )</div>
+              <div class="tag-date-big">01 JANUARY 2027</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Countdown to 01 Jan 2027 -->
+      <div class="countdown-row" aria-label="Countdown to Nikah">
+        <div class="cd-cell">
+          <div id="cd-days" class="cd-value">00</div>
+          <div class="cd-unit">Days</div>
+        </div>
+        <div class="cd-cell">
+          <div id="cd-hours" class="cd-value">00</div>
+          <div class="cd-unit">Hrs</div>
+        </div>
+        <div class="cd-cell">
+          <div id="cd-mins" class="cd-value">00</div>
+          <div class="cd-unit">Min</div>
+        </div>
+        <div class="cd-cell">
+          <div id="cd-secs" class="cd-value">00</div>
+          <div class="cd-unit">Sec</div>
+        </div>
+      </div>
+
+      <button id="download-ics-btn" class="btn-royal-emerald" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span>Add to Calendar</span>
+      </button>
+    </section>
+
+    <!-- PAGE 3: SWIPEABLE BOARDING PASSES (WEDDING FESTIVITIES) -->
+    <section id="boarding-passes" class="reveal-on-scroll">
+      <div class="page-header-strip">
+        <span>PAGE 03 • FLIGHT ITINERARY</span>
+        <span>SWIPE PASSES</span>
+      </div>
+      <h2 class="section-heading">Wedding Boarding Passes</h2>
+
+      <div class="bp-carousel-viewport">
+        <div id="bp-track" class="bp-carousel-track">
+
+          <!-- BOARDING PASS 1: BAAN -->
+          <div class="bp-slide">
+            <article class="boarding-pass-ticket">
+              <div class="bp-header">
+                <span class="bp-airline">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                  ROYAL NIKAH AIR
+                </span>
+                <span class="bp-flight-no">FLT NF-31A</span>
+              </div>
+
+              <!-- Baan Marigold & Lantern SVG Art -->
+              <div class="bp-art-banner baan-theme">
+                <svg width="320" height="118" viewBox="0 0 320 118" fill="none">
+                  <line x1="65" y1="0" x2="65" y2="56" stroke="#d97706" stroke-width="2"/>
+                  <circle cx="65" cy="18" r="7" fill="#f97316"/>
+                  <circle cx="65" cy="35" r="8" fill="#fb923c"/>
+                  <circle cx="65" cy="53" r="9" fill="#ea580c"/>
+
+                  <line x1="255" y1="0" x2="255" y2="56" stroke="#d97706" stroke-width="2"/>
+                  <circle cx="255" cy="18" r="7" fill="#f97316"/>
+                  <circle cx="255" cy="35" r="8" fill="#fb923c"/>
+                  <circle cx="255" cy="53" r="9" fill="#ea580c"/>
+
+                  <!-- Lantern -->
+                  <line x1="160" y1="0" x2="160" y2="20" stroke="#9c7834" stroke-width="2"/>
+                  <path d="M146 25L160 17L174 25L170 66L160 74L150 66Z" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/>
+                  <circle cx="160" cy="45" r="10" fill="#fdba74" opacity="0.8"/>
+
+                  <!-- Marigold Blooms -->
+                  <circle cx="122" cy="100" r="13" fill="#fb923c"/>
+                  <circle cx="160" cy="96" r="16" fill="#f97316"/>
+                  <circle cx="198" cy="100" r="13" fill="#fb923c"/>
+                </svg>
+              </div>
+
+              <div class="bp-main-body">
+                <div class="bp-route-row">
+                  <div>
+                    <div class="bp-airport-code">LOV</div>
+                    <div class="bp-airport-sub">Departure</div>
+                  </div>
+                  <div class="bp-plane-divider">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(90deg);">
+                      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                    </svg>
+                  </div>
+                  <div style="text-align: right;">
+                    <div class="bp-airport-code">BAN</div>
+                    <div class="bp-airport-sub">Ceremony I</div>
+                  </div>
+                </div>
+
+                <h3 class="bp-event-title">BAAN</h3>
+
+                <div class="bp-grid-details">
+                  <div>
+                    <div class="bp-field-label">Date</div>
+                    <div class="bp-field-val">31 December 2026</div>
+                  </div>
+                  <div>
+                    <div class="bp-field-label">Dress Code</div>
+                    <div class="bp-field-val"><span class="orange-swatch"></span> Orange</div>
+                  </div>
+                  <div style="grid-column: span 2;">
+                    <div class="bp-field-label">Theme</div>
+                    <div class="bp-field-val">Modest Traditional</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bp-perforation">
+                <span class="bp-notch-left"></span>
+                <span class="bp-notch-right"></span>
+              </div>
+
+              <div class="bp-stub-footer">
+                <svg class="bp-barcode-svg" viewBox="0 0 150 34" fill="#1a3a66">
+                  <rect x="0" y="0" width="3" height="34"/><rect x="6" y="0" width="1" height="34"/><rect x="10" y="0" width="4" height="34"/>
+                  <rect x="18" y="0" width="2" height="34"/><rect x="23" y="0" width="1" height="34"/><rect x="28" y="0" width="5" height="34"/>
+                  <rect x="36" y="0" width="2" height="34"/><rect x="42" y="0" width="3" height="34"/><rect x="48" y="0" width="1" height="34"/>
+                  <rect x="53" y="0" width="4" height="34"/><rect x="61" y="0" width="2" height="34"/><rect x="67" y="0" width="3" height="34"/>
+                  <rect x="74" y="0" width="1" height="34"/><rect x="79" y="0" width="5" height="34"/><rect x="88" y="0" width="2" height="34"/>
+                  <rect x="94" y="0" width="3" height="34"/><rect x="101" y="0" width="1" height="34"/><rect x="106" y="0" width="4" height="34"/>
+                  <rect x="114" y="0" width="2" height="34"/><rect x="120" y="0" width="3" height="34"/><rect x="127" y="0" width="2" height="34"/>
+                  <rect x="133" y="0" width="4" height="34"/><rect x="141" y="0" width="2" height="34"/><rect x="146" y="0" width="3" height="34"/>
+                </svg>
+                <div class="bp-gate-tag">GATE 01<br />PASS: GUEST</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- BOARDING PASS 2: SANGEET NIGHT -->
+          <div class="bp-slide">
+            <article class="boarding-pass-ticket">
+              <div class="bp-header">
+                <span class="bp-airline">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                  ROYAL NIKAH AIR
+                </span>
+                <span class="bp-flight-no">FLT NF-31B</span>
+              </div>
+
+              <!-- Sangeet Musical Lights SVG Art -->
+              <div class="bp-art-banner sangeet-theme">
+                <svg width="320" height="118" viewBox="0 0 320 118" fill="none">
+                  <path d="M0 18 Q160 54 320 18" stroke="#f0dba8" stroke-width="1.5" fill="none"/>
+                  <circle cx="56" cy="28" r="4.5" fill="#fde047"/>
+                  <circle cx="110" cy="36" r="5" fill="#fef08a"/>
+                  <circle cx="160" cy="38" r="5.5" fill="#fde047"/>
+                  <circle cx="210" cy="36" r="5" fill="#fef08a"/>
+                  <circle cx="264" cy="28" r="4.5" fill="#fde047"/>
+
+                  <!-- Musical Notes -->
+                  <path d="M115 88V60L135 55V83" stroke="#f0dba8" stroke-width="2.2"/>
+                  <circle cx="110" cy="88" r="5" fill="#f0dba8"/>
+                  <circle cx="130" cy="83" r="5" fill="#f0dba8"/>
+
+                  <path d="M202 82V56L216 53" stroke="#d4af6a" stroke-width="2.2"/>
+                  <circle cx="197" cy="82" r="5" fill="#d4af6a"/>
+
+                  <!-- Crescent -->
+                  <path d="M164 56C157 58 153 64 154 71C155 78 161 82 168 81C162 79 158 75 158 69C158 63 161 59 164 56Z" fill="#f0dba8"/>
+                </svg>
+              </div>
+
+              <div class="bp-main-body">
+                <div class="bp-route-row">
+                  <div>
+                    <div class="bp-airport-code">BAN</div>
+                    <div class="bp-airport-sub">Evening</div>
+                  </div>
+                  <div class="bp-plane-divider">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(90deg);">
+                      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                    </svg>
+                  </div>
+                  <div style="text-align: right;">
+                    <div class="bp-airport-code">SNG</div>
+                    <div class="bp-airport-sub">Celebration II</div>
+                  </div>
+                </div>
+
+                <h3 class="bp-event-title">SANGEET NIGHT</h3>
+
+                <div class="bp-grid-details">
+                  <div>
+                    <div class="bp-field-label">Date</div>
+                    <div class="bp-field-val">31 December 2026</div>
+                  </div>
+                  <div>
+                    <div class="bp-field-label">Class</div>
+                    <div class="bp-field-val">Musical Night</div>
+                  </div>
+                  <div style="grid-column: span 2;">
+                    <div class="bp-field-label">Theme</div>
+                    <div class="bp-field-val">Musical Celebration</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bp-perforation">
+                <span class="bp-notch-left"></span>
+                <span class="bp-notch-right"></span>
+              </div>
+
+              <div class="bp-stub-footer">
+                <svg class="bp-barcode-svg" viewBox="0 0 150 34" fill="#1a3a66">
+                  <rect x="0" y="0" width="4" height="34"/><rect x="7" y="0" width="2" height="34"/><rect x="12" y="0" width="3" height="34"/>
+                  <rect x="19" y="0" width="1" height="34"/><rect x="24" y="0" width="4" height="34"/><rect x="32" y="0" width="2" height="34"/>
+                  <rect x="38" y="0" width="3" height="34"/><rect x="45" y="0" width="1" height="34"/><rect x="50" y="0" width="5" height="34"/>
+                  <rect x="59" y="0" width="2" height="34"/><rect x="65" y="0" width="3" height="34"/><rect x="72" y="0" width="2" height="34"/>
+                  <rect x="78" y="0" width="4" height="34"/><rect x="86" y="0" width="1" height="34"/><rect x="91" y="0" width="3" height="34"/>
+                  <rect x="98" y="0" width="4" height="34"/><rect x="106" y="0" width="2" height="34"/><rect x="112" y="0" width="3" height="34"/>
+                  <rect x="119" y="0" width="1" height="34"/><rect x="124" y="0" width="5" height="34"/><rect x="133" y="0" width="2" height="34"/>
+                  <rect x="139" y="0" width="3" height="34"/><rect x="145" y="0" width="4" height="34"/>
+                </svg>
+                <div class="bp-gate-tag">GATE 02<br />PASS: GUEST</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- BOARDING PASS 3: NIKAH -->
+          <div class="bp-slide">
+            <article class="boarding-pass-ticket">
+              <div class="bp-header">
+                <span class="bp-airline">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                  ROYAL NIKAH AIR
+                </span>
+                <span class="bp-flight-no">FLT NF-01N</span>
+              </div>
+
+              <!-- Nikah Islamic Arch & Roses SVG Art -->
+              <div class="bp-art-banner nikah-theme">
+                <svg width="320" height="118" viewBox="0 0 320 118" fill="none">
+                  <path d="M105 118V62C105 34 160 16 160 16C160 16 215 34 215 62V118" stroke="#d4af6a" stroke-width="2" fill="rgba(255,253,249,0.8)"/>
+                  <path d="M163 38C155 40 150 47 151 55C152 63 159 68 167 67C160 65 156 60 156 53C156 46 159 41 163 38Z" fill="#1a3a66"/>
+                  <circle cx="118" cy="102" r="11" fill="#e5b3bd"/>
+                  <circle cx="140" cy="99" r="13" fill="#d794a2"/>
+                  <circle cx="160" cy="102" r="12" fill="#efd0d6"/>
+                  <circle cx="180" cy="99" r="13" fill="#d794a2"/>
+                  <circle cx="202" cy="102" r="11" fill="#e5b3bd"/>
+                </svg>
+              </div>
+
+              <div class="bp-main-body">
+                <div class="bp-route-row">
+                  <div>
+                    <div class="bp-airport-code">DUA</div>
+                    <div class="bp-airport-sub">Blessings</div>
+                  </div>
+                  <div class="bp-plane-divider">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(90deg);">
+                      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                    </svg>
+                  </div>
+                  <div style="text-align: right;">
+                    <div class="bp-airport-code">NIK</div>
+                    <div class="bp-airport-sub">Sacred Union</div>
+                  </div>
+                </div>
+
+                <h3 class="bp-event-title">NIKAH</h3>
+
+                <div class="bp-grid-details">
+                  <div>
+                    <div class="bp-field-label">Date</div>
+                    <div class="bp-field-val">01 January 2027</div>
+                  </div>
+                  <div>
+                    <div class="bp-field-label">Cabin</div>
+                    <div class="bp-field-val">First Class</div>
+                  </div>
+                  <div style="grid-column: span 2;">
+                    <div class="bp-field-label">Theme</div>
+                    <div class="bp-field-val">Traditional Nikah</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bp-perforation">
+                <span class="bp-notch-left"></span>
+                <span class="bp-notch-right"></span>
+              </div>
+
+              <div class="bp-stub-footer">
+                <svg class="bp-barcode-svg" viewBox="0 0 150 34" fill="#1a3a66">
+                  <rect x="0" y="0" width="2" height="34"/><rect x="5" y="0" width="4" height="34"/><rect x="12" y="0" width="1" height="34"/>
+                  <rect x="17" y="0" width="3" height="34"/><rect x="24" y="0" width="2" height="34"/><rect x="29" y="0" width="4" height="34"/>
+                  <rect x="37" y="0" width="1" height="34"/><rect x="42" y="0" width="5" height="34"/><rect x="51" y="0" width="2" height="34"/>
+                  <rect x="57" y="0" width="3" height="34"/><rect x="64" y="0" width="1" height="34"/><rect x="69" y="0" width="4" height="34"/>
+                  <rect x="77" y="0" width="2" height="34"/><rect x="83" y="0" width="3" height="34"/><rect x="90" y="0" width="2" height="34"/>
+                  <rect x="96" y="0" width="4" height="34"/><rect x="104" y="0" width="1" height="34"/><rect x="109" y="0" width="3" height="34"/>
+                  <rect x="116" y="0" width="4" height="34"/><rect x="124" y="0" width="2" height="34"/><rect x="130" y="0" width="3" height="34"/>
+                  <rect x="137" y="0" width="2" height="34"/><rect x="143" y="0" width="5" height="34"/>
+                </svg>
+                <div class="bp-gate-tag">GATE 03<br />PASS: VIP</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- BOARDING PASS 4: DAWAT-E-WALIMA -->
+          <div class="bp-slide">
+            <article class="boarding-pass-ticket">
+              <div class="bp-header walima-vip-hdr">
+                <span class="bp-airline">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                  ROYAL WALIMA VIP
+                </span>
+                <span class="bp-flight-no">FLT NF-02W</span>
+              </div>
+
+              <!-- Walima Royal Emerald & Gold Crest SVG Art -->
+              <div class="bp-art-banner walima-theme">
+                <svg width="320" height="118" viewBox="0 0 320 118" fill="none">
+                  <circle cx="160" cy="59" r="42" stroke="#d4af6a" stroke-width="1" stroke-dasharray="3 3"/>
+                  <path d="M165 32C152 34 143 45 145 58C147 71 159 80 172 78C162 76 155 67 154 56C153 45 158 36 165 32Z" fill="#f0dba8"/>
+                  <polygon points="174,45 176,49 180,49.5 177,52.5 177.8,56.5 174,54.5 170.2,56.5 171,52.5 168,49.5 172,49" fill="#f0dba8"/>
+                  <circle cx="95" cy="36" r="2" fill="#f0dba8"/>
+                  <circle cx="225" cy="40" r="2" fill="#f0dba8"/>
+                  <circle cx="110" cy="82" r="1.5" fill="#fff"/>
+                  <circle cx="212" cy="78" r="1.5" fill="#fff"/>
+                </svg>
+              </div>
+
+              <div class="bp-main-body">
+                <div class="bp-route-row">
+                  <div>
+                    <div class="bp-airport-code">NIK</div>
+                    <div class="bp-airport-sub">Union</div>
+                  </div>
+                  <div class="bp-plane-divider">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(90deg);">
+                      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                    </svg>
+                  </div>
+                  <div style="text-align: right;">
+                    <div class="bp-airport-code">WLM</div>
+                    <div class="bp-airport-sub">Reception</div>
+                  </div>
+                </div>
+
+                <h3 class="bp-event-title">DAWAT-E-WALIMA</h3>
+
+                <div class="bp-grid-details">
+                  <div>
+                    <div class="bp-field-label">Date</div>
+                    <div class="bp-field-val">02 January 2027</div>
+                  </div>
+                  <div>
+                    <div class="bp-field-label">Time</div>
+                    <div class="bp-field-val">7:00 PM</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bp-perforation">
+                <span class="bp-notch-left"></span>
+                <span class="bp-notch-right"></span>
+              </div>
+
+              <div class="bp-stub-footer">
+                <svg class="bp-barcode-svg" viewBox="0 0 150 34" fill="#1a3a66">
+                  <rect x="0" y="0" width="3" height="34"/><rect x="6" y="0" width="2" height="34"/><rect x="11" y="0" width="4" height="34"/>
+                  <rect x="19" y="0" width="1" height="34"/><rect x="24" y="0" width="3" height="34"/><rect x="31" y="0" width="2" height="34"/>
+                  <rect x="37" y="0" width="5" height="34"/><rect x="46" y="0" width="1" height="34"/><rect x="51" y="0" width="3" height="34"/>
+                  <rect x="58" y="0" width="4" height="34"/><rect x="66" y="0" width="2" height="34"/><rect x="72" y="0" width="3" height="34"/>
+                  <rect x="79" y="0" width="1" height="34"/><rect x="84" y="0" width="4" height="34"/><rect x="92" y="0" width="2" height="34"/>
+                  <rect x="98" y="0" width="3" height="34"/><rect x="105" y="0" width="2" height="34"/><rect x="111" y="0" width="5" height="34"/>
+                  <rect x="120" y="0" width="1" height="34"/><rect x="125" y="0" width="3" height="34"/><rect x="132" y="0" width="4" height="34"/>
+                  <rect x="140" y="0" width="2" height="34"/><rect x="145" y="0" width="4" height="34"/>
+                </svg>
+                <div class="bp-gate-tag">GATE 04<br />PASS: ROYAL</div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <div class="bp-controls">
+          <button id="bp-prev" class="bp-nav-btn" type="button" aria-label="Previous boarding pass">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div id="bp-dots" class="bp-dots" role="tablist"></div>
+          <button id="bp-next" class="bp-nav-btn" type="button" aria-label="Next boarding pass">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: GRAND WALIMA VIP LOUNGE CARD -->
+    <section id="walima-vip" class="reveal-on-scroll">
+      <div class="page-header-strip">
+        <span>PAGE 04 • VIP LOUNGE</span>
+        <span>RECEPTION</span>
+      </div>
+
+      <div class="walima-vip-card">
+        <svg class="vip-corner-ornament tl" viewBox="0 0 80 80" fill="none">
+          <path d="M4 76V24C4 12 12 4 24 4H76" stroke="#d4af6a" stroke-width="1.5"/>
+          <circle cx="22" cy="22" r="7" stroke="#f0dba8" stroke-width="1.2"/>
+        </svg>
+        <svg class="vip-corner-ornament br" viewBox="0 0 80 80" fill="none">
+          <path d="M4 76V24C4 12 12 4 24 4H76" stroke="#d4af6a" stroke-width="1.5"/>
+          <circle cx="22" cy="22" r="7" stroke="#f0dba8" stroke-width="1.2"/>
+        </svg>
+
+        <svg width="52" height="52" viewBox="0 0 60 60" fill="none" style="margin: 0 auto 8px;">
+          <path d="M34 10C22 12 14 22 16 34C18 46 29 54 41 52C32 50 25 42 24 32C23 22 28 14 34 10Z" fill="#f0dba8"/>
+          <polygon points="42,22 44,26 48,26.5 45,29.5 45.8,33.5 42,31.5 38.2,33.5 39,29.5 36,26.5 40,26" fill="#f0dba8"/>
+          <circle cx="14" cy="16" r="1.5" fill="#fff"/>
+          <circle cx="48" cy="14" r="1.5" fill="#fff"/>
+        </svg>
+
+        <p class="vip-badge-label">Royal Reception Invitation</p>
+        <h2 class="vip-title">DAWAT-E-WALIMA</h2>
+        <p class="vip-names">NAVED BHATI &amp; FIZA MAJID</p>
+        <div class="vip-time-pill">02 JANUARY 2027 | 7:00 PM</div>
+        <p class="vip-subnote">
+          “Your presence and duas will make our celebration memorable.”
+        </p>
+      </div>
+    </section>
+
+    <!-- PAGE 5: FLIGHT ROUTE & LOCATION CARD -->
+    <section id="destination-map" class="reveal-on-scroll">
+      <div class="page-header-strip">
+        <span>PAGE 05 • FLIGHT RADAR</span>
+        <span>TERMINAL PIN</span>
+      </div>
+      <h2 class="section-heading">Flight Route &amp; Location</h2>
+
+      <div class="flight-map-card">
+        <a
+          href="https://maps.app.goo.gl/6kWjz8WcevaV6r6E9?g_st=ic"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flight-map-visual"
+          aria-label="Open Google Maps location"
+        >
+          <svg width="100%" height="100%" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" fill="none">
+            <circle cx="278" cy="96" r="35" stroke="#d4af6a" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+            <circle cx="278" cy="96" r="70" stroke="#1a3a66" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.22"/>
+            <circle cx="278" cy="96" r="110" stroke="#1a3a66" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.14"/>
+
+            <circle cx="72" cy="132" r="6" fill="#1a3a66"/>
+            <text x="54" y="150" fill="#1a3a66" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">ORIGIN</text>
+
+            <path
+              class="flight-arc-dash"
+              d="M72 132 Q165 45 278 96"
+              stroke="#1a3a66"
+              stroke-width="2.5"
+              fill="none"
+            />
+
+            <g transform="translate(174, 76) rotate(24)">
+              <path d="M12 0L15 9L24 12L15 15L12 24L9 15L0 12L9 9Z" fill="#d4af6a"/>
+            </g>
+
+            <circle cx="278" cy="96" r="14" fill="rgba(212,175,106,0.35)"/>
+            <circle cx="278" cy="96" r="6" fill="#1a3a66"/>
+            <g class="pin-hover-anim">
+              <path d="M278 40C265.3 40 255 50.3 255 63C255 79.5 278 96 278 96C278 96 301 79.5 301 63C301 50.3 290.7 40 278 40Z" fill="#d4af6a" stroke="#1a3a66" stroke-width="2"/>
+              <circle cx="278" cy="62" r="7.5" fill="#1a3a66"/>
+            </g>
+          </svg>
+        </a>
+
+        <div class="map-card-footer">
+          <p style="font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700; color: var(--emerald-rich); margin-bottom: 4px;">Rajmandir, Bikaner</p>
+          <p style="font-size: 0.78rem; color: var(--text-dark); margin-bottom: 6px;">17, Industrial Area Rd, Panchmukh, Rani Bazar, Bikaner</p>
+          <p class="map-helper-text">Tap “Get Directions” to open Google Maps navigation or copy the venue address &amp; link.</p>
+          <div class="dual-action-grid">
+            <a
+              href="https://maps.app.goo.gl/6kWjz8WcevaV6r6E9?g_st=ic"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-royal-emerald"
+              style="padding: 13px 10px; font-size: 0.72rem;"
+            >
+              <span>Get Directions</span>
+            </a>
+
+            <button id="copy-info-btn" class="btn-outline-emerald" type="button">
+              <span>Copy Address</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: HOST DIRECTORY, SPECIAL REQUEST & R.S.V.P. -->
+    <section id="host-directory-page" class="reveal-on-scroll">
+      <div class="page-header-strip">
+        <span>PAGE 06 • HOST DIRECTORY</span>
+        <span>OFFICIAL CONTACTS</span>
+      </div>
+      <h2 class="section-heading">Hosts &amp; R.S.V.P.</h2>
+
+      <div class="host-directory-card">
+        <div class="directory-seal-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 8.5L22 9.2L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.2L9.2 8.5L12 2Z"/>
+          </svg>
+          <span>ROYAL PASSPORT ENDORSEMENTS</span>
+        </div>
+
+        <!-- Special Request -->
+        <div class="host-group-block">
+          <h3 class="host-group-title">Special Request</h3>
+          <div class="host-names-grid">
+            <span class="host-name-pill">Mohd. Raza</span>
+            <span class="host-name-pill">Mohd. Iliyas</span>
+            <span class="host-name-pill">Shabir Ahamed Qureshi</span>
+            <span class="host-name-pill">Sakil Bhati</span>
+            <span class="host-name-pill">Aman Bhati</span>
+            <span class="host-name-pill">Sahil Bhati</span>
+          </div>
+        </div>
+
+        <div class="gold-ornate-divider" aria-hidden="true"></div>
+
+        <!-- With Best Compliments -->
+        <div class="host-group-block">
+          <h3 class="host-group-title">With Best Compliments</h3>
+          <p class="host-single-line">Murlidhar Singhal</p>
+        </div>
+
+        <div class="gold-ornate-divider" aria-hidden="true"></div>
+
+        <!-- R.S.V.P. -->
+        <div class="host-group-block">
+          <h3 class="host-group-title">R.S.V.P.</h3>
+          <p class="host-single-line">
+            Haji Khurshid Ahmed Bhati<br />
+            Avesh Bhati
+          </p>
+        </div>
+
+        <!-- A Cordial Invitation From -->
+        <div class="cordial-invite-box">
+          <p class="cordial-label">A Cordial Invitation From</p>
+          <h3 class="cordial-host-name">Salim Ahmed Bhati</h3>
+          <p class="cordial-address">
+            Bagh-E-Azizen<br />
+            156, Marudhar Nagar, Bikaner
+          </p>
+          <a href="tel:+919530103786" class="call-host-btn" aria-label="Call Salim Ahmed Bhati at 9530103786">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>Mob.: 9530103786</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: CLOSING DUA & STAMP -->
+    <section id="closing-page" class="reveal-on-scroll">
+      <div class="page-header-strip">
+        <span>PAGE 07 • ENDORSEMENT</span>
+        <span>DUAS &amp; LOVE</span>
+      </div>
+
+      <div class="closing-endorsement-card">
+        <div class="bon-voyage-stamp">BON VOYAGE • WITH LOVE &amp; DUAS</div>
+
+        <svg width="84" height="52" viewBox="0 0 84 52" fill="none" style="margin: 0 auto 8px; display: block;">
+          <path d="M45 6C34 8 26 18 28 29C30 40 40 48 51 46C43 44 36 37 35 28C34 19 39 11 45 6Z" fill="#d4af6a"/>
+          <polygon points="53,18 55,22 59,22.5 56,25.5 56.8,29.5 53,27.5 49.2,29.5 50,25.5 47,22.5 51,22" fill="#1a3a66"/>
+          <circle cx="19" cy="30" r="6.5" fill="#e5b3bd"/>
+          <circle cx="65" cy="30" r="6.5" fill="#e5b3bd"/>
+        </svg>
+
+        <p class="closing-blessing-text">
+          “We seek your gracious presence and duas as we begin our new life together.”
+        </p>
+
+        <p class="closing-signoff">With Love and Duas</p>
+        <h2 class="closing-couple-names">NAVED &amp; FIZA</h2>
+
+        <button id="save-html-file-btn" class="btn-royal-emerald" type="button" style="margin-top: 22px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download Invitation File</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       JAVASCRIPT: 3D PASSPORT, AUDIO FADE-IN + FALLBACK, STAMP, CAROUSEL & ICS
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. AUDIO PLAYER ("Jashan e bahara .m4a" + AMBIENT SYNTH FALLBACK)
+         ---------------------------------------------------------------------- */
+      const audioEl = document.getElementById('wedding-audio');
+      const audioDock = document.getElementById('audio-dock');
+      const audioToggleBtn = document.getElementById('audio-toggle-btn');
+      const audioLabel = document.getElementById('audio-label');
+
+      let isPlayingAudio = false;
+      let useFallbackSynth = false;
+      let synthCtx = null;
+      let synthTimer = null;
+      let fadeInterval = null;
+
+      function startGentleAmbientFallback() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!synthCtx) synthCtx = new AudioCtx();
+          if (synthCtx.state === 'suspended') synthCtx.resume();
+
+          // Soft warm modal notes inspired by classical melody
+          const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66];
+          let idx = 0;
+
+          function playNote() {
+            if (!isPlayingAudio || !synthCtx) return;
+            const now = synthCtx.currentTime;
+            const osc = synthCtx.createOscillator();
+            const gain = synthCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(notes[idx % notes.length], now);
+            idx++;
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.035, now + 0.35);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+
+            osc.connect(gain);
+            gain.connect(synthCtx.destination);
+            osc.start(now);
+            osc.stop(now + 2.2);
+          }
+
+          playNote();
+          clearInterval(synthTimer);
+          synthTimer = setInterval(playNote, 1800);
+          isPlayingAudio = true;
+          audioDock.classList.add('playing');
+          audioLabel.textContent = 'Jashn-e-Bahara ♪';
+        } catch (err) {
+          isPlayingAudio = false;
+        }
+      }
+
+      function stopAmbientFallback() {
+        clearInterval(synthTimer);
+        isPlayingAudio = false;
+        audioDock.classList.remove('playing');
+      }
+
+      function fadeInWeddingAudio() {
+        if (isPlayingAudio) return;
+        clearInterval(fadeInterval);
+
+        if (useFallbackSynth) {
+          startGentleAmbientFallback();
+          return;
+        }
+
+        audioEl.volume = 0;
+        const playPromise = audioEl.play();
+
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              isPlayingAudio = true;
+              audioDock.classList.add('playing');
+              let vol = 0;
+              fadeInterval = setInterval(() => {
+                vol = Math.min(0.85, vol + 0.05);
+                audioEl.volume = vol;
+                if (vol >= 0.85) clearInterval(fadeInterval);
+              }, 110);
+            })
+            .catch(() => {
+              // If local .m4a file is unavailable in sandboxed preview, play gentle ambient chime
+              useFallbackSynth = true;
+              startGentleAmbientFallback();
+            });
+        }
+      }
+
+      function toggleAudioPlayback() {
+        if (isPlayingAudio) {
+          clearInterval(fadeInterval);
+          if (useFallbackSynth) {
+            stopAmbientFallback();
+          } else {
+            audioEl.pause();
+            isPlayingAudio = false;
+            audioDock.classList.remove('playing');
+          }
+        } else {
+          fadeInWeddingAudio();
+        }
+      }
+
+      audioEl.addEventListener('error', () => {
+        useFallbackSynth = true;
+      });
+
+      audioToggleBtn.addEventListener('click', toggleAudioPlayback);
+
+      /* ----------------------------------------------------------------------
+         2. OPENING 3D ROYAL WEDDING PASSPORT COVER
+         ---------------------------------------------------------------------- */
+      const passportOverlay = document.getElementById('passport-overlay');
+      const passportStage = document.getElementById('passport-stage');
+      const passportLoader = document.getElementById('passport-loader');
+      const tapPassportPrompt = document.getElementById('tap-passport-prompt');
+      const nikahStamp = document.getElementById('nikah-visa-stamp');
+      let isPassportOpen = false;
+
+      function unlockPassportCover() {
+        if (passportLoader) passportLoader.style.display = 'none';
+        if (tapPassportPrompt) tapPassportPrompt.classList.add('ready');
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        Promise.race([
+          document.fonts.ready,
+          new Promise(resolve => setTimeout(resolve, 850))
+        ]).then(unlockPassportCover);
+      } else {
+        setTimeout(unlockPassportCover, 600);
+      }
+
+      function openWeddingPassport() {
+        if (isPassportOpen) return;
+        isPassportOpen = true;
+
+        // Smoothly fade in Jashan e bahara .m4a on user tap
+        fadeInWeddingAudio();
+
+        passportStage.classList.add('open');
+        spawnParticleBurst(30);
+
+        setTimeout(() => {
+          passportStage.classList.add('zooming');
+        }, 550);
+
+        setTimeout(() => {
+          passportOverlay.classList.add('opened');
+          document.body.classList.remove('passport-locked');
+          const firstSection = document.querySelector('#visa-page');
+          if (firstSection) firstSection.classList.add('visible');
+
+          setTimeout(() => {
+            if (nikahStamp) nikahStamp.classList.add('stamped');
+          }, 320);
+        }, 1220);
+      }
+
+      passportStage.addEventListener('click', openWeddingPassport);
+      passportStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openWeddingPassport();
+        }
+      });
+
+      // Interactive ink-stamp replay on tap
+      if (nikahStamp) {
+        nikahStamp.addEventListener('click', () => {
+          nikahStamp.classList.remove('stamped');
+          void nikahStamp.offsetWidth;
+          nikahStamp.classList.add('stamped');
+          spawnParticleBurst(12);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. INTERSECTION OBSERVER FOR SCROLL REVEALS
+         ---------------------------------------------------------------------- */
+      const scrollSections = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+
+        scrollSections.forEach((sec) => revealObserver.observe(sec));
+      } else {
+        scrollSections.forEach((sec) => sec.classList.add('visible'));
+      }
+
+      /* ----------------------------------------------------------------------
+         4. SAVE THE DATE LUGGAGE TAG & LIVE COUNTDOWN TO 01 JAN 2027
+         ---------------------------------------------------------------------- */
+      const luggageCard = document.getElementById('luggage-tag-card');
+      function toggleLuggageTag() {
+        const opening = !luggageCard.classList.contains('revealed');
+        luggageCard.classList.toggle('revealed');
+        if (opening) spawnParticleBurst(16);
+      }
+      luggageCard.addEventListener('click', toggleLuggageTag);
+      luggageCard.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleLuggageTag();
+        }
+      });
+
+      const nikahTimestamp = new Date('2027-01-01T11:00:00+05:30').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
+
+      function tickCountdown() {
+        const diff = Math.max(0, nikahTimestamp - Date.now());
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(d).padStart(2, '0');
+        cdHours.textContent = String(h).padStart(2, '0');
+        cdMins.textContent = String(m).padStart(2, '0');
+        cdSecs.textContent = String(s).padStart(2, '0');
+      }
+
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      /* ----------------------------------------------------------------------
+         5. ADD TO CALENDAR (.ICS DOWNLOAD)
+         ---------------------------------------------------------------------- */
+      const downloadIcsBtn = document.getElementById('download-ics-btn');
+      downloadIcsBtn.addEventListener('click', () => {
+        try {
+          const icsData = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Naved & Fiza Wedding Passport//EN',
+            'BEGIN:VEVENT',
+            'UID:naved-fiza-nikah-2027@royalpassport',
+            'DTSTAMP:20261205T000000Z',
+            'DTSTART:20270101T053000Z',
+            'DTEND:20270101T113000Z',
+            'SUMMARY:Naved Bhati & Fiza Majid — Nikah',
+            'DESCRIPTION:Nikah of Naved Bhati & Fiza Majid on 01 January 2027. Location: https://maps.app.goo.gl/6kWjz8WcevaV6r6E9?g_st=ic',
+            'URL:https://maps.app.goo.gl/6kWjz8WcevaV6r6E9?g_st=ic',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = 'Naved-Fiza-Nikah-2027.ics';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(blobUrl);
+          triggerToast('Nikah calendar pass downloaded!');
+        } catch (err) {
+          triggerToast('Unable to save calendar event');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         6. SWIPEABLE BOARDING PASSES CAROUSEL
+         ---------------------------------------------------------------------- */
+      const bpTrack = document.getElementById('bp-track');
+      const bpSlides = Array.from(bpTrack.children);
+      const bpDotsWrap = document.getElementById('bp-dots');
+      const bpPrev = document.getElementById('bp-prev');
+      const bpNext = document.getElementById('bp-next');
+
+      let activeSlide = 0;
+      let touchStartX = 0;
+      let dragging = false;
+
+      bpSlides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'bp-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Boarding pass ${idx + 1}`);
+        dot.addEventListener('click', () => setBoardingSlide(idx));
+        bpDotsWrap.appendChild(dot);
+      });
+
+      const bpDots = Array.from(bpDotsWrap.children);
+
+      function setBoardingSlide(index) {
+        activeSlide = (index + bpSlides.length) % bpSlides.length;
+        bpTrack.style.transform = `translateX(-${activeSlide * 100}%)`;
+        bpDots.forEach((d, i) => d.classList.toggle('active', i === activeSlide));
+      }
+
+      bpPrev.addEventListener('click', () => setBoardingSlide(activeSlide - 1));
+      bpNext.addEventListener('click', () => setBoardingSlide(activeSlide + 1));
+
+      bpTrack.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        dragging = true;
+      }, { passive: true });
+
+      bpTrack.addEventListener('touchend', (e) => {
+        if (!dragging) return;
+        dragging = false;
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+          if (deltaX < 0) setBoardingSlide(activeSlide + 1);
+          else setBoardingSlide(activeSlide - 1);
+        }
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         7. COPY INFO & GOOGLE MAPS LINK
+         ---------------------------------------------------------------------- */
+      const copyInfoBtn = document.getElementById('copy-info-btn');
+      const shareText = 'Venue: Rajmandir, 17, Industrial Area Rd, Panchmukh, Rani Bazar, Bikaner | Naved Bhati & Fiza Majid Wedding (Nikah: 01 Jan 2027, Walima: 02 Jan 2027 at 7:00 PM) | Map: https://maps.app.goo.gl/6kWjz8WcevaV6r6E9?g_st=ic';
+
+      copyInfoBtn.addEventListener('click', () => {
+        const helper = document.createElement('textarea');
+        helper.value = shareText;
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand('copy');
+          triggerToast('Address & link copied!');
+        } catch (e) {
+          triggerToast('Copy failed');
+        }
+        document.body.removeChild(helper);
+      });
+
+      /* ----------------------------------------------------------------------
+         7B. ONE-TAP STANDALONE HTML INVITATION FILE DOWNLOADER
+         ---------------------------------------------------------------------- */
+      const saveHtmlFileBtn = document.getElementById('save-html-file-btn');
+      if (saveHtmlFileBtn) {
+        saveHtmlFileBtn.addEventListener('click', () => {
+          try {
+            // Clone document so downloaded file starts cleanly at the closed passport cover
+            const cloneDoc = document.documentElement.cloneNode(true);
+            const cloneBody = cloneDoc.querySelector('body');
+            if (cloneBody) cloneBody.classList.add('passport-locked');
+
+            const cloneOverlay = cloneDoc.querySelector('#passport-overlay');
+            if (cloneOverlay) cloneOverlay.classList.remove('opened');
+
+            const cloneStage = cloneDoc.querySelector('#passport-stage');
+            if (cloneStage) cloneStage.classList.remove('open', 'zooming');
+
+            const cloneLoader = cloneDoc.querySelector('#passport-loader');
+            if (cloneLoader) cloneLoader.style.display = '';
+
+            const clonePrompt = cloneDoc.querySelector('#tap-passport-prompt');
+            if (clonePrompt) clonePrompt.classList.remove('ready');
+
+            const cloneDock = cloneDoc.querySelector('#audio-dock');
+            if (cloneDock) cloneDock.classList.remove('playing');
+
+            const fullHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Naved-Fiza-Wedding-Invitation.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            triggerToast('Invitation file downloaded!');
+          } catch (err) {
+            triggerToast('Unable to download file');
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         8. TOAST HELPER
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimeout = null;
+
+      function triggerToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2500);
+      }
+
+      /* ----------------------------------------------------------------------
+         9. LIGHTWEIGHT GOLD SPARKLES & ROSE PETALS CANVAS
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('effects-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let cw = 0;
+      let ch = 0;
+
+      function resizeFxCanvas() {
+        cw = canvas.width = window.innerWidth;
+        ch = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeFxCanvas);
+      resizeFxCanvas();
+
+      function makeParticle(isBurst) {
+        const gold = Math.random() > 0.6;
+        return {
+          x: isBurst ? cw * 0.5 + (Math.random() - 0.5) * 140 : Math.random() * cw,
+          y: isBurst ? ch * 0.42 + (Math.random() - 0.5) * 80 : -18,
+          vx: isBurst ? (Math.random() - 0.5) * 4.4 : (Math.random() - 0.5) * 0.75,
+          vy: isBurst ? (Math.random() - 0.72) * 3.4 : 0.65 + Math.random() * 1.05,
+          r: gold ? 2 + Math.random() * 2.2 : 5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.04,
+          gold,
+          alpha: 0.7 + Math.random() * 0.3
+        };
+      }
+
+      for (let i = 0; i < 15; i++) {
+        const p = makeParticle(false);
+        p.y = Math.random() * ch;
+        particles.push(p);
+      }
+
+      function spawnParticleBurst(amount) {
+        for (let i = 0; i < amount; i++) {
+          particles.push(makeParticle(true));
+        }
+      }
+
+      function renderParticles() {
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, cw, ch);
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx + Math.sin(p.rot) * 0.32;
+            p.y += p.vy;
+            p.vy += 0.014;
+            p.rot += p.vRot;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = p.alpha;
+
+            if (p.gold) {
+              ctx.fillStyle = '#d4af6a';
+              ctx.beginPath();
+              ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = '#e5b3bd';
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+
+            if (p.y > ch + 22) {
+              if (particles.length > 16) {
+                particles.splice(i, 1);
+              } else {
+                particles[i] = makeParticle(false);
+              }
+            }
+          }
+        }
+        requestAnimationFrame(renderParticles);
+      }
+
+      requestAnimationFrame(renderParticles);
+    })();
+  </script>
+</body>
+</html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
